@@ -1,0 +1,16 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 3600,
+      "title": "Beranda",
+      "expand": "fill"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

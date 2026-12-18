@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Ink */
+  --color-ink: #0b1220;
+  --color-ink-soft: #55617a;
+  --color-ink-muted: #7a869c;
+
+  /* Brand */
+  --color-primary: #142d88;
+  --color-primary-dark: #0f2167;
+  --color-primary-mid: #1e40af;
+  --color-blue: #2f6bff;
+  --color-blue-dark: #1d4ed8;
+  --color-blue-soft: #eaf2ff;
+  --color-blue-border: #d6e5ff;
+  --color-accent: #e31e24;
+  --color-accent-dark: #b91c1c;
+  --color-accent-soft: #fee2e2;
+
+  /* Surfaces */
+  --color-page: #e9edf3;
+  --color-surface: #f6f9ff;
+  --color-surface-strong: #eef4ff;
+  --color-card: #ffffff;
+  --color-border: #e6edf9;
+  --color-border-strong: #d8e3f5;
+  --color-green: #059669;
+
+  /* Elevation */
+  --shadow-card:
+    0 32px 70px -34px rgba(24, 64, 150, 0.28),
+    0 10px 26px -18px rgba(15, 23, 42, 0.12);
+  --shadow-soft:
+    0 20px 46px -28px rgba(24, 64, 150, 0.24),
+    0 6px 18px -12px rgba(15, 23, 42, 0.08);
+  --shadow-glass:
+    0 30px 64px -28px rgba(10, 40, 110, 0.45),
+    0 8px 22px -12px rgba(15, 23, 42, 0.16);
+  --shadow-float: 0 24px 50px -24px rgba(11, 40, 100, 0.35);
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-2xl: 32px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-page);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgba(47, 107, 255, 0.45);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgba(47, 107, 255, 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility bg-hero {
+  background:
+    radial-gradient(80% 55% at 50% -10%, rgba(255, 255, 255, 0.6), transparent 62%),
+    linear-gradient(180deg, #cfe6ff 0%, #a3ccfa 26%, #6aa6f2 58%, #2f6bff 100%);
+}
+
+@utility bg-panel {
+  background: linear-gradient(150deg, #2f6bff 0%, #1d4ed8 58%, #142d88 100%);
+}
+
+@utility bg-cta {
+  background:
+    radial-gradient(70% 120% at 50% -30%, rgba(255, 255, 255, 0.35), transparent 60%),
+    linear-gradient(120deg, #8fc2fb 0%, #2f6bff 52%, #1d4ed8 100%);
+}
+
+@utility bg-about {
+  background:
+    radial-gradient(60% 60% at 100% 0%, rgba(47, 107, 255, 0.09), transparent 70%),
+    linear-gradient(160deg, #ffffff 0%, #f2f8ff 100%);
+}
+
+@keyframes program-swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-program-swap {
+  animation: program-swap 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bento-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility animate-bento-trace {
+  animation: bento-trace 3.4s linear infinite;
+}
+
+@keyframes bento-glow {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@utility animate-bento-glow {
+  animation: bento-glow 4.6s ease-in-out infinite;
+}
+
+@keyframes login-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@utility animate-login-gradient {
+  background-size: 320% 320%;
+  animation: login-gradient 15s ease infinite;
+}
+
+@keyframes login-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+@utility animate-login-float {
+  animation: login-float 6s ease-in-out infinite;
+}
+
+@keyframes login-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@utility animate-login-card-in {
+  animation: login-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
